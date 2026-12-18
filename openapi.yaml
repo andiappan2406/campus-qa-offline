@@ -1,0 +1,456 @@
+openapi: 3.1.0
+info:
+  title: AMYPO Institutional Q&A
+  version: 0.1.0
+paths:
+  /api/v1/auth/login:
+    post:
+      tags:
+      - Demo login
+      summary: Login
+      operationId: login_api_v1_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Credentials'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemoAccount'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/session:
+    get:
+      tags:
+      - Demo login
+      summary: Session
+      operationId: session_api_v1_auth_session_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemoAccount'
+  /api/v1/auth/logout:
+    post:
+      tags:
+      - Demo login
+      summary: Logout
+      operationId: logout_api_v1_auth_logout_post
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/database/status:
+    get:
+      summary: Health
+      operationId: health_api_v1_database_status_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/health:
+    get:
+      summary: Health
+      operationId: health_api_v1_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/placement/openings:
+    get:
+      summary: List Placement Openings
+      operationId: list_placement_openings_api_v1_placement_openings_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/placement/suggest-roles:
+    get:
+      summary: Suggest Roles
+      operationId: suggest_roles_api_v1_placement_suggest_roles_get
+      parameters:
+      - name: student_id
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Student Id
+      - name: top_n
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 25
+          minimum: 1
+          default: 5
+          title: Top N
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/agent/ask:
+    post:
+      summary: Ask
+      operationId: ask_api_v1_agent_ask_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/ask:
+    post:
+      summary: Ask
+      operationId: ask_api_v1_ask_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/feedback:
+    post:
+      summary: Submit Feedback
+      operationId: submit_feedback_api_v1_feedback_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/feedback/stats:
+    get:
+      summary: Get Feedback Stats
+      operationId: get_feedback_stats_api_v1_feedback_stats_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+components:
+  schemas:
+    AskRequest:
+      properties:
+        question:
+          type: string
+          maxLength: 2000
+          title: Question
+        user_id:
+          anyOf:
+          - type: string
+            maxLength: 120
+          - type: 'null'
+          title: User Id
+        use_llm:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Use Llm
+          default: false
+        online_search:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Online Search
+          default: false
+        session_id:
+          anyOf:
+          - type: string
+            maxLength: 120
+          - type: 'null'
+          title: Session Id
+        agentic:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Agentic
+          default: true
+      type: object
+      required:
+      - question
+      title: AskRequest
+    AskResponse:
+      properties:
+        answer:
+          type: string
+          title: Answer
+        sources:
+          items:
+            $ref: '#/components/schemas/Source'
+          type: array
+          title: Sources
+        confidence:
+          type: number
+          title: Confidence
+        route:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Route
+        offload_plan:
+          anyOf:
+          - items:
+              type: object
+            type: array
+          - type: 'null'
+          title: Offload Plan
+        reasoning_trace:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Reasoning Trace
+        execution_steps:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Execution Steps
+        suggested_followups:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Suggested Followups
+        telemetry:
+          anyOf:
+          - additionalProperties:
+              type: number
+            type: object
+          - type: 'null'
+          title: Telemetry
+        guardrail_status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Guardrail Status
+          default: VERIFIED_SAFE
+        agentic_trace:
+          anyOf:
+          - type: object
+          - type: 'null'
+          title: Agentic Trace
+        active_agents:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Active Agents
+        principles_cited:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Principles Cited
+        is_database_backed:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Database Backed
+          default: true
+        is_external_knowledge:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is External Knowledge
+          default: false
+        disclaimer:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Disclaimer
+      type: object
+      required:
+      - answer
+      - sources
+      - confidence
+      title: AskResponse
+    Credentials:
+      properties:
+        username:
+          type: string
+          maxLength: 32
+          title: Username
+        password:
+          type: string
+          maxLength: 64
+          title: Password
+      type: object
+      required:
+      - username
+      - password
+      title: Credentials
+    DemoAccount:
+      properties:
+        username:
+          type: string
+          title: Username
+        role:
+          type: string
+          enum:
+          - student
+          - staff
+          title: Role
+        record_id:
+          type: string
+          title: Record Id
+      type: object
+      required:
+      - username
+      - role
+      - record_id
+      title: DemoAccount
+    FeedbackRequest:
+      properties:
+        message_id:
+          type: string
+          title: Message Id
+        user_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: User Id
+        rating:
+          type: string
+          title: Rating
+        query:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Query
+        comments:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Comments
+      type: object
+      required:
+      - message_id
+      - rating
+      title: FeedbackRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    Source:
+      properties:
+        record_id:
+          type: string
+          title: Record Id
+        snippet:
+          type: string
+          title: Snippet
+        priority:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Priority
+          default: 3
+        relevance_score:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Relevance Score
+          default: 1.0
+      type: object
+      required:
+      - record_id
+      - snippet
+      title: Source
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

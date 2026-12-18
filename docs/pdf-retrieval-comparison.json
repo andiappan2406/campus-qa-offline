@@ -1,0 +1,472 @@
+{
+  "flat": {
+    "mode": "flat",
+    "pdf_chunks": 7,
+    "pdf_ingest_ms": 322.4,
+    "answerable_passed": 14,
+    "answerable_total": 17,
+    "expected_passage_hits_at_1": 17,
+    "expected_passage_hits_at_6": 17,
+    "correct_refusals": 4,
+    "refusal_total": 4,
+    "median_uncached_ms": 20.09,
+    "p95_uncached_ms": 28.09,
+    "peak_process_rss_kib": 960416,
+    "cases": [
+      {
+        "question": "What is the fee for guest reader passes?",
+        "expected_file": "circulation",
+        "expected_text": "Rs. 80 per day",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1): GUEST READER PASSES The fee is Rs. 80 per day. Bring a photo identity card to the reception desk. Applications must be complete before issuing a temporary card. 2. Faculty Book Loans The maximum is 12 books. The standard return period is 42 days, and renewals depend on the reservation queue. The circulation desk records every change. 3. Interlibrary Loan Requests The form is sent to the resource sharing desk. The usual response time is five working days. Keep the reference number to allow tracking. DIGITAL ARCHIVE ACCESS The archive can be accessed from Terminal 7.",
+        "sources": [
+          "pdf_circulation_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the maximum for faculty book loans?",
+        "expected_file": "circulation",
+        "expected_text": "12 books",
+        "passed": false,
+        "first_relevant_rank_at_6": 1,
+        "answer": "Found **1** record:\n\n| Name | Staff Id | Role | Department |\n| --- | --- | --- | --- |\n| Dr. Rajesh Kumar | staff_fac_4402 | Professor & Head of Department (HoD) | Computer Science & Engineering |",
+        "sources": [
+          "sqlite:staff:staff_fac_4402"
+        ]
+      },
+      {
+        "question": "What is the return period for faculty book loans?",
+        "expected_file": "circulation",
+        "expected_text": "42 days",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1): GUEST READER PASSES The fee is Rs. 80 per day. Bring a photo identity card to the reception desk. Applications must be complete before issuing a temporary card. 2. Faculty Book Loans The maximum is 12 books. The standard return period is 42 days, and renewals depend on the reservation queue. The circulation desk records every change. 3. Interlibrary Loan Requests The form is sent to the resource sharing desk. The usual response time is five working days. Keep the reference number to allow tracking. DIGITAL ARCHIVE ACCESS The archive can be accessed from Terminal 7.",
+        "sources": [
+          "pdf_circulation_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the response time for interlibrary loan requests?",
+        "expected_file": "circulation",
+        "expected_text": "five working days",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1): GUEST READER PASSES The fee is Rs. 80 per day. Bring a photo identity card to the reception desk. Applications must be complete before issuing a temporary card. 2. Faculty Book Loans The maximum is 12 books. The standard return period is 42 days, and renewals depend on the reservation queue. The circulation desk records every change. 3. Interlibrary Loan Requests The form is sent to the resource sharing desk. The usual response time is five working days. Keep the reference number to allow tracking. DIGITAL ARCHIVE ACCESS The archive can be accessed from Terminal 7.",
+        "sources": [
+          "pdf_circulation_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "Which terminal can access the digital archive?",
+        "expected_file": "circulation",
+        "expected_text": "Terminal 7",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1): DIGITAL ARCHIVE ACCESS The archive can be accessed from Terminal 7. The supervisor assigns times on a first- come basis. Personal storage devices are prohibited.",
+        "sources": [
+          "pdf_circulation_1797147521_p1_c1"
+        ]
+      },
+      {
+        "question": "What is the final departure for the evening shuttle?",
+        "expected_file": "transport",
+        "expected_text": "8:45 PM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1): EVENING SHUTTLE The final departure is at 8:45 PM. On Fridays the boarding point is Gate C. Drivers log each departure before leaving campus. 2. Weekend Shuttle The final departure is at 6:15 PM. Tickets are sold at Gate A. The supervisor checks the vehicle schedule each weekend. BICYCLE STORAGE The monthly fee is Rs. 120. Locks are the responsibility of the owner. The security office issues a numbered permit upon payment. 4. Campus Parking Appeals Submit an appeal to the mobility office within 10 working days. Applications are reviewed twice per week. Attach the original notice.",
+        "sources": [
+          "pdf_transport_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the final departure for the weekend shuttle?",
+        "expected_file": "transport",
+        "expected_text": "6:15 PM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1): EVENING SHUTTLE The final departure is at 8:45 PM. On Fridays the boarding point is Gate C. Drivers log each departure before leaving campus. 2. Weekend Shuttle The final departure is at 6:15 PM. Tickets are sold at Gate A. The supervisor checks the vehicle schedule each weekend. BICYCLE STORAGE The monthly fee is Rs. 120. Locks are the responsibility of the owner. The security office issues a numbered permit upon payment. 4. Campus Parking Appeals Submit an appeal to the mobility office within 10 working days. Applications are reviewed twice per week. Attach the original notice.",
+        "sources": [
+          "pdf_transport_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the fee for bicycle storage?",
+        "expected_file": "transport",
+        "expected_text": "Rs. 120",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1): EVENING SHUTTLE The final departure is at 8:45 PM. On Fridays the boarding point is Gate C. Drivers log each departure before leaving campus. 2. Weekend Shuttle The final departure is at 6:15 PM. Tickets are sold at Gate A. The supervisor checks the vehicle schedule each weekend. BICYCLE STORAGE The monthly fee is Rs. 120. Locks are the responsibility of the owner. The security office issues a numbered permit upon payment. 4. Campus Parking Appeals Submit an appeal to the mobility office within 10 working days. Applications are reviewed twice per week. Attach the original notice.",
+        "sources": [
+          "pdf_transport_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "Where do I submit campus parking appeals?",
+        "expected_file": "transport",
+        "expected_text": "mobility office",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1): EVENING SHUTTLE The final departure is at 8:45 PM. On Fridays the boarding point is Gate C. Drivers log each departure before leaving campus. 2. Weekend Shuttle The final departure is at 6:15 PM. Tickets are sold at Gate A. The supervisor checks the vehicle schedule each weekend. BICYCLE STORAGE The monthly fee is Rs. 120. Locks are the responsibility of the owner. The security office issues a numbered permit upon payment. 4. Campus Parking Appeals Submit an appeal to the mobility office within 10 working days. Applications are reviewed twice per week. Attach the original notice.",
+        "sources": [
+          "pdf_transport_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "Where is the emergency assembly point for chemistry lab safety?",
+        "expected_file": "laboratories",
+        "expected_text": "Courtyard East",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1): CHEMISTRY LAB SAFETY The emergency assembly point is Courtyard East. Gloves must be removed before leaving the room. Report broken containers to the instructor. 2. Electronics Lab Safety The emergency assembly point is Courtyard West. Leave power supplies switched off and report loose connectors before leaving the room. EQUIPMENT LOAN RENEWALS The renewal period is 48 hours. Submit the request before the original due time. Renewals depend on availability and technician approval. 4. Workshop Tool Returns Late returns incur a charge of Rs. 40 per day.",
+        "sources": [
+          "pdf_laboratories_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "Where is the emergency assembly point for electronics lab safety?",
+        "expected_file": "laboratories",
+        "expected_text": "Courtyard West",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1): CHEMISTRY LAB SAFETY The emergency assembly point is Courtyard East. Gloves must be removed before leaving the room. Report broken containers to the instructor. 2. Electronics Lab Safety The emergency assembly point is Courtyard West. Leave power supplies switched off and report loose connectors before leaving the room. EQUIPMENT LOAN RENEWALS The renewal period is 48 hours. Submit the request before the original due time. Renewals depend on availability and technician approval. 4. Workshop Tool Returns Late returns incur a charge of Rs. 40 per day.",
+        "sources": [
+          "pdf_laboratories_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the renewal period for equipment loan renewals?",
+        "expected_file": "laboratories",
+        "expected_text": "48 hours",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1): CHEMISTRY LAB SAFETY The emergency assembly point is Courtyard East. Gloves must be removed before leaving the room. Report broken containers to the instructor. 2. Electronics Lab Safety The emergency assembly point is Courtyard West. Leave power supplies switched off and report loose connectors before leaving the room. EQUIPMENT LOAN RENEWALS The renewal period is 48 hours. Submit the request before the original due time. Renewals depend on availability and technician approval. 4. Workshop Tool Returns Late returns incur a charge of Rs. 40 per day.",
+        "sources": [
+          "pdf_laboratories_1797147521_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the late charge for workshop tool returns?",
+        "expected_file": "laboratories",
+        "expected_text": "Rs. 40 per day",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1): 4. Workshop Tool Returns Late returns incur a charge of Rs. 40 per day. The technician inspects every item before marking it returned. Keep the signed receipt.",
+        "sources": [
+          "pdf_laboratories_1797147521_p1_c1"
+        ]
+      },
+      {
+        "question": "How long is the hostel visitor permit valid?",
+        "expected_file": "housing",
+        "expected_text": "four hours",
+        "passed": false,
+        "first_relevant_rank_at_6": 1,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "Who must approve overnight visitor permits?",
+        "expected_file": "housing",
+        "expected_text": "residence warden",
+        "passed": false,
+        "first_relevant_rank_at_6": 1,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "When does the booking window open for laundry room bookings?",
+        "expected_file": "housing",
+        "expected_text": "7:00 AM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to housing.pdf (Page 1): HOSTEL VISITOR PERMITS The permit is valid for four hours. The resident must sign the entry register. Reception can check the permit number by telephone. 2. Overnight Visitor Permits The permit requires approval from the residence warden. Submit the request two days in advance. The approved permit is valid for one night. LAUNDRY ROOM BOOKINGS The booking window opens at 7:00 AM. The limit is two appointments per week. Cancel appointments through the common desk. 4. Residence Quiet Hours Quiet hours begin at 10:30 PM. Common areas follow the same rule.",
+        "sources": [
+          "pdf_housing_1797147522_p1_c0"
+        ]
+      },
+      {
+        "question": "When do residence quiet hours begin?",
+        "expected_file": "housing",
+        "expected_text": "10:30 PM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to housing.pdf (Page 1): HOSTEL VISITOR PERMITS The permit is valid for four hours. The resident must sign the entry register. Reception can check the permit number by telephone. 2. Overnight Visitor Permits The permit requires approval from the residence warden. Submit the request two days in advance. The approved permit is valid for one night. LAUNDRY ROOM BOOKINGS The booking window opens at 7:00 AM. The limit is two appointments per week. Cancel appointments through the common desk. 4. Residence Quiet Hours Quiet hours begin at 10:30 PM. Common areas follow the same rule.",
+        "sources": [
+          "pdf_housing_1797147522_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the weekend shuttle timetable on Christmas Day?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "What is the hostel visitor permits policy for international exchange guests?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "What is the chemistry lab safety procedure for a radioactive spill?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "What is the guest reader passes monthly discount?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      }
+    ]
+  },
+  "section": {
+    "mode": "section",
+    "pdf_chunks": 16,
+    "pdf_ingest_ms": 254.2,
+    "answerable_passed": 14,
+    "answerable_total": 17,
+    "expected_passage_hits_at_1": 16,
+    "expected_passage_hits_at_6": 17,
+    "correct_refusals": 4,
+    "refusal_total": 4,
+    "median_uncached_ms": 19.09,
+    "p95_uncached_ms": 25.08,
+    "peak_process_rss_kib": 960860,
+    "cases": [
+      {
+        "question": "What is the fee for guest reader passes?",
+        "expected_file": "circulation",
+        "expected_text": "Rs. 80 per day",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1) · GUEST READER PASSES: The fee is Rs. 80 per day. Bring a photo identity card to the reception desk. Applications must be complete before issuing a temporary card.",
+        "sources": [
+          "pdf_circulation_1797147531_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the maximum for faculty book loans?",
+        "expected_file": "circulation",
+        "expected_text": "12 books",
+        "passed": false,
+        "first_relevant_rank_at_6": 1,
+        "answer": "Found **1** record:\n\n| Name | Staff Id | Role | Department |\n| --- | --- | --- | --- |\n| Dr. Rajesh Kumar | staff_fac_4402 | Professor & Head of Department (HoD) | Computer Science & Engineering |",
+        "sources": [
+          "sqlite:staff:staff_fac_4402"
+        ]
+      },
+      {
+        "question": "What is the return period for faculty book loans?",
+        "expected_file": "circulation",
+        "expected_text": "42 days",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1) · Faculty Book Loans: The maximum is 12 books. The standard return period is 42 days, and renewals depend on the reservation queue. The circulation desk records every change.",
+        "sources": [
+          "pdf_circulation_1797147531_p1_c1"
+        ]
+      },
+      {
+        "question": "What is the response time for interlibrary loan requests?",
+        "expected_file": "circulation",
+        "expected_text": "five working days",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1) · Interlibrary Loan Requests: The form is sent to the resource sharing desk. The usual response time is five working days. Keep the reference number to allow tracking.",
+        "sources": [
+          "pdf_circulation_1797147531_p1_c2"
+        ]
+      },
+      {
+        "question": "Which terminal can access the digital archive?",
+        "expected_file": "circulation",
+        "expected_text": "Terminal 7",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to circulation.pdf (Page 1) · DIGITAL ARCHIVE ACCESS: The archive can be accessed from Terminal 7. The supervisor assigns times on a first- come basis. Personal storage devices are prohibited.",
+        "sources": [
+          "pdf_circulation_1797147531_p1_c3"
+        ]
+      },
+      {
+        "question": "What is the final departure for the evening shuttle?",
+        "expected_file": "transport",
+        "expected_text": "8:45 PM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1) · EVENING SHUTTLE: The final departure is at 8:45 PM. On Fridays the boarding point is Gate C. Drivers log each departure before leaving campus.",
+        "sources": [
+          "pdf_transport_1797147531_p1_c0"
+        ]
+      },
+      {
+        "question": "What is the final departure for the weekend shuttle?",
+        "expected_file": "transport",
+        "expected_text": "6:15 PM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1) · Weekend Shuttle: The final departure is at 6:15 PM. Tickets are sold at Gate A. The supervisor checks the vehicle schedule each weekend.",
+        "sources": [
+          "pdf_transport_1797147531_p1_c1"
+        ]
+      },
+      {
+        "question": "What is the fee for bicycle storage?",
+        "expected_file": "transport",
+        "expected_text": "Rs. 120",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1) · BICYCLE STORAGE: The monthly fee is Rs. 120. Locks are the responsibility of the owner. The security office issues a numbered permit upon payment.",
+        "sources": [
+          "pdf_transport_1797147531_p1_c2"
+        ]
+      },
+      {
+        "question": "Where do I submit campus parking appeals?",
+        "expected_file": "transport",
+        "expected_text": "mobility office",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to transport.pdf (Page 1) · Campus Parking Appeals: Submit an appeal to the mobility office within 10 working days. Applications are reviewed twice per week. Attach the original notice.",
+        "sources": [
+          "pdf_transport_1797147531_p1_c3"
+        ]
+      },
+      {
+        "question": "Where is the emergency assembly point for chemistry lab safety?",
+        "expected_file": "laboratories",
+        "expected_text": "Courtyard East",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1) · CHEMISTRY LAB SAFETY: The emergency assembly point is Courtyard East. Gloves must be removed before leaving the room. Report broken containers to the instructor.",
+        "sources": [
+          "pdf_laboratories_1797147531_p1_c0"
+        ]
+      },
+      {
+        "question": "Where is the emergency assembly point for electronics lab safety?",
+        "expected_file": "laboratories",
+        "expected_text": "Courtyard West",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1) · Electronics Lab Safety: The emergency assembly point is Courtyard West. Leave power supplies switched off and report loose connectors before leaving the room.",
+        "sources": [
+          "pdf_laboratories_1797147531_p1_c1"
+        ]
+      },
+      {
+        "question": "What is the renewal period for equipment loan renewals?",
+        "expected_file": "laboratories",
+        "expected_text": "48 hours",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1) · EQUIPMENT LOAN RENEWALS: The renewal period is 48 hours. Submit the request before the original due time. Renewals depend on availability and technician approval.",
+        "sources": [
+          "pdf_laboratories_1797147531_p1_c2"
+        ]
+      },
+      {
+        "question": "What is the late charge for workshop tool returns?",
+        "expected_file": "laboratories",
+        "expected_text": "Rs. 40 per day",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to laboratories.pdf (Page 1) · Workshop Tool Returns: Late returns incur a charge of Rs. 40 per day. The technician inspects every item before marking it returned. Keep the signed receipt.",
+        "sources": [
+          "pdf_laboratories_1797147531_p1_c3"
+        ]
+      },
+      {
+        "question": "How long is the hostel visitor permit valid?",
+        "expected_file": "housing",
+        "expected_text": "four hours",
+        "passed": false,
+        "first_relevant_rank_at_6": 1,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "Who must approve overnight visitor permits?",
+        "expected_file": "housing",
+        "expected_text": "residence warden",
+        "passed": false,
+        "first_relevant_rank_at_6": 2,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "When does the booking window open for laundry room bookings?",
+        "expected_file": "housing",
+        "expected_text": "7:00 AM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to housing.pdf (Page 1) · LAUNDRY ROOM BOOKINGS: The booking window opens at 7:00 AM. The limit is two appointments per week. Cancel appointments through the common desk.",
+        "sources": [
+          "pdf_housing_1797147531_p1_c2"
+        ]
+      },
+      {
+        "question": "When do residence quiet hours begin?",
+        "expected_file": "housing",
+        "expected_text": "10:30 PM",
+        "passed": true,
+        "first_relevant_rank_at_6": 1,
+        "answer": "According to housing.pdf (Page 1) · Residence Quiet Hours: Quiet hours begin at 10:30 PM. Common areas follow the same rule. Contact the duty coordinator to report a recurring issue.",
+        "sources": [
+          "pdf_housing_1797147531_p1_c3"
+        ]
+      },
+      {
+        "question": "What is the weekend shuttle timetable on Christmas Day?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "What is the hostel visitor permits policy for international exchange guests?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "What is the chemistry lab safety procedure for a radioactive spill?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      },
+      {
+        "question": "What is the guest reader passes monthly discount?",
+        "expected_file": null,
+        "expected_text": null,
+        "passed": true,
+        "first_relevant_rank_at_6": null,
+        "answer": "I don't have enough grounded information to answer this question from the institutional records.",
+        "sources": []
+      }
+    ]
+  }
+}

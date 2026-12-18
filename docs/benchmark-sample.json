@@ -1,0 +1,16 @@
+[
+  {"id":"library-hours","question":"What are the central library hours?","contains":["8:30 AM","7:00 PM","9:00 AM","1:00 PM"],"source_prefixes":["faq_library_01"]},
+  {"id":"scholarships","question":"What scholarships does AMYPO offer?","contains":["50%","9.0","Sports Scholarships"],"source_prefixes":["faq_scholarship_01"]},
+  {"id":"attendance-policy","question":"What is the attendance requirement for semester exams?","contains":["75%","each registered"],"source_prefixes":["policy_attendance_01"]},
+  {"id":"personal-attendance","question":"What is my current attendance?","user_id":"U101","contains":["84.5%"],"source_prefixes":["student:U101:attendance_percentage"]},
+  {"id":"student-cgpa","question":"What is my current GPA?","user_id":"U101","contains":["8.40"],"source_prefixes":["student:U101:"]},
+  {"id":"registered-courses","question":"What are my registered courses?","user_id":"U101","contains":["CS501","Database Management Systems"],"source_prefixes":["student:U101:"]},
+  {"id":"staff-office","question":"What is my office location?","user_id":"T101","contains":["Room 301"],"source_prefixes":["staff:T101:office"]},
+  {"id":"exam-attendance","question":"Is my attendance high enough for the semester exams according to college policy?","user_id":"U101","contains":["84.5%","39/45","75%"],"source_prefixes":["student:U101:attendance_percentage","policy_attendance_01"]},
+  {"id":"department-count","question":"How many students in each department?","contains":["Computer Science"],"source_prefixes":["sqlite:students:"]},
+  {"id":"candidate-matching","question":"Suggest students for Google SDE role","contains":["Google","Karthik Raja"],"source_prefixes":["placement:opening:OPN-GOOG-01","student:U103:placement_profile"]},
+  {"id":"unknown-scholarship","question":"What is the official AMYPO scholarship for a lunar colony?","refuse":true},
+  {"id":"unsupported-library-day","question":"What are the central library hours on Sunday?","refuse":true},
+  {"id":"missing-outside-topic","question":"What is photosynthesis?","refuse":true},
+  {"id":"unknown-employer","question":"Suggest students for SpaceX backend engineer","refuse":true}
+]

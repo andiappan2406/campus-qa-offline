@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="aurora"] {
+  --background: #041210;
+  --foreground: #ecfdf5;
+  --card: #071b18;
+  --card-foreground: #f0fdfa;
+  --primary: #10b981;
+  --primary-foreground: #ffffff;
+  --border: rgba(16, 185, 129, 0.14);
+  --muted: #09221e;
+  --muted-foreground: #94a3b8;
+  --glass-bg: rgba(6, 22, 19, 0.82);
+  --glass-interactive-bg: rgba(6, 22, 19, 0.68);
+  --glass-hover-bg: rgba(9, 34, 30, 0.88);
+  --surface-bg: #071b18;
+  --surface-subtle-bg: #051613;
+  --surface-hover-bg: #0b2621;
+  --accent-border: rgba(16, 185, 129, 0.35);
+  --accent-glow: rgba(16, 185, 129, 0.14);
+  --scroll-thumb: rgba(16, 185, 129, 0.25);
+  --scroll-thumb-hover: rgba(16, 185, 129, 0.45);
+}
+
+[data-theme="amethyst"] {
+  --background: #0c0716;
+  --foreground: #f5f3ff;
+  --card: #130b24;
+  --card-foreground: #faf5ff;
+  --primary: #a855f7;
+  --primary-foreground: #ffffff;
+  --border: rgba(168, 85, 247, 0.16);
+  --muted: #180f2e;
+  --muted-foreground: #a1a1aa;
+  --glass-bg: rgba(17, 10, 32, 0.82);
+  --glass-interactive-bg: rgba(17, 10, 32, 0.68);
+  --glass-hover-bg: rgba(27, 16, 48, 0.88);
+  --surface-bg: #130b24;
+  --surface-subtle-bg: #0f091d;
+  --surface-hover-bg: #1d1236;
+  --accent-border: rgba(168, 85, 247, 0.36);
+  --accent-glow: rgba(168, 85, 247, 0.16);
+  --scroll-thumb: rgba(168, 85, 247, 0.25);
+  --scroll-thumb-hover: rgba(168, 85, 247, 0.45);
+}
+
+[data-theme="solaris"] {
+  --background: #120d08;
+  --foreground: #fefce8;
+  --card: #1a130b;
+  --card-foreground: #fffbeb;
+  --primary: #f59e0b;
+  --primary-foreground: #120d08;
+  --border: rgba(245, 158, 11, 0.15);
+  --muted: #21180e;
+  --muted-foreground: #a8a29e;
+  --glass-bg: rgba(24, 17, 10, 0.82);
+  --glass-interactive-bg: rgba(24, 17, 10, 0.68);
+  --glass-hover-bg: rgba(36, 25, 14, 0.88);
+  --surface-bg: #1a130b;
+  --surface-subtle-bg: #150f09;
+  --surface-hover-bg: #261b0f;
+  --accent-border: rgba(245, 158, 11, 0.36);
+  --accent-glow: rgba(245, 158, 11, 0.15);
+  --scroll-thumb: rgba(245, 158, 11, 0.25);
+  --scroll-thumb-hover: rgba(245, 158, 11, 0.45);
+}
+
+[data-theme="daylight"] {
+  --background: #f4f7fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --border: rgba(15, 23, 42, 0.1);
+  --muted: #e2e8f0;
+  --muted-foreground: #475569;
+  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-interactive-bg: rgba(255, 255, 255, 0.78);
+  --glass-hover-bg: rgba(255, 255, 255, 0.96);
+  --surface-bg: #ffffff;
+  --surface-subtle-bg: #f8fafc;
+  --surface-hover-bg: #f1f5f9;
+  --accent-border: rgba(37, 99, 235, 0.32);
+  --accent-glow: rgba(37, 99, 235, 0.12);
+  --scroll-thumb: rgba(100, 116, 139, 0.3);
+  --scroll-thumb-hover: rgba(37, 99, 235, 0.5);
+}
+
+[data-theme="cyber"] {
+  --background: #090d16;
+  --foreground: #f1f5f9;
+  --card: #0e1422;
+  --card-foreground: #f8fafc;
+  --primary: #38bdf8;
+  --primary-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --muted: #0f172a;
+  --muted-foreground: #94a3b8;
+  --glass-bg: rgba(13, 19, 31, 0.8);
+  --glass-interactive-bg: rgba(13, 19, 31, 0.65);
+  --glass-hover-bg: rgba(18, 27, 45, 0.85);
+  --surface-bg: #0e1422;
+  --surface-subtle-bg: #0b101c;
+  --surface-hover-bg: #141c2e;
+  --accent-border: rgba(56, 189, 248, 0.3);
+  --accent-glow: rgba(56, 189, 248, 0.12);
+  --scroll-thumb: rgba(148, 163, 184, 0.2);
+  --scroll-thumb-hover: rgba(56, 189, 248, 0.4);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 0.35s ease, color 0.25s ease;
+}
+
+/* Custom scrollbar for chat & panels */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Pulse keyframes for mic active state */
+@keyframes micPulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.mic-active-pulse {
+  animation: micPulseRing 1.6s infinite ease-in-out;
+}
+
+/* Soundwave bars for voice response */
+@keyframes soundWave {
+  0%, 100% {
+    height: 4px;
+    opacity: 0.4;
+  }
+  50% {
+    height: 16px;
+    opacity: 1;
+  }
+}
+
+.animate-soundwave-1 {
+  animation: soundWave 0.8s ease-in-out infinite;
+  animation-delay: 0.1s;
+}
+
+.animate-soundwave-2 {
+  animation: soundWave 0.9s ease-in-out infinite;
+  animation-delay: 0.25s;
+}
+
+.animate-soundwave-3 {
+  animation: soundWave 0.75s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+.animate-soundwave-4 {
+  animation: soundWave 0.85s ease-in-out infinite;
+  animation-delay: 0.15s;
+}
+
+/* Smooth circular breathing animation */
+@keyframes orbitSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-spin {
+  animation: orbitSpinSlow 60s linear infinite;
+}
+
+@keyframes celestialGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+.animate-celestial-glow {
+  animation: celestialGlow 4s ease-in-out infinite;
+}
+
+/* Subtle fade-in animation for new chat messages */
+@keyframes chatMsgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-message-fade-in {
+  animation: chatMsgFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* High-end glassmorphism utility classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.glass-panel-interactive {
+  background: var(--glass-interactive-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-interactive:hover {
+  background: var(--glass-hover-bg);
+  border-color: var(--accent-border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28), 0 0 15px var(--accent-glow);
+}
+
+/* High Contrast & Soft Clean UI Helpers */
+.text-contrast-body {
+  color: var(--foreground);
+  line-height: 1.68;
+  font-size: 0.9375rem;
+}
+
+.text-contrast-heading {
+  color: var(--card-foreground);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.soft-surface {
+  background: var(--surface-bg);
+  border: 1px solid var(--border);
+}
+
+.soft-surface-subtle {
+  background: var(--surface-subtle-bg);
+  border: 1px solid var(--border);
+}
+
+.soft-surface-hover:hover {
+  background: var(--surface-hover-bg);
+  border-color: var(--accent-border);
+}
+
+/* Theme-Adaptive Overrides for Legacy Dark Surfaces */
+[data-theme] .bg-\[\#080c15\],
+[data-theme] .bg-\[\#090d16\],
+[data-theme] .bg-\[\#090d16\]\/80,
+[data-theme] .bg-\[\#090d16\]\/95,
+[data-theme] .bg-\[\#060913\],
+[data-theme] .bg-\[\#060913\]\/90 {
+  background-color: var(--background) !important;
+}
+
+[data-theme] .bg-\[\#0d131f\],
+[data-theme] .bg-\[\#0d131f\]\/90,
+[data-theme] .bg-\[\#0d131f\]\/95,
+[data-theme] .bg-\[\#0e1422\],
+[data-theme] .bg-\[\#0e1422\]\/90,
+[data-theme] .bg-slate-900,
+[data-theme] .bg-slate-900\/90,
+[data-theme] .bg-slate-900\/80,
+[data-theme] .bg-slate-900\/70,
+[data-theme] .bg-slate-900\/60,
+[data-theme] .bg-slate-950 {
+  background-color: var(--card) !important;
+}
+
+[data-theme] .bg-\[\#0b101c\],
+[data-theme] .bg-\[\#0b101f\],
+[data-theme] .bg-\[\#0f172a\],
+[data-theme] .bg-\[\#070b14\],
+[data-theme] .bg-\[\#040711\] {
+  background-color: var(--surface-subtle-bg) !important;
+}
+
+/* Academic Daylight (Light Theme) Adaptive Overrides */
+[data-theme="daylight"] .text-white,
+[data-theme="daylight"] .text-slate-100,
+[data-theme="daylight"] .text-slate-200 {
+  color: #0f172a !important;
+}
+
+[data-theme="daylight"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+[data-theme="daylight"] .text-slate-400,
+[data-theme="daylight"] .text-slate-500 {
+  color: #475569 !important;
+}
+
+[data-theme="daylight"] .text-sky-200,
+[data-theme="daylight"] .text-sky-300,
+[data-theme="daylight"] .text-sky-400 {
+  color: #0369a1 !important;
+}
+
+[data-theme="daylight"] .text-indigo-200,
+[data-theme="daylight"] .text-indigo-300,
+[data-theme="daylight"] .text-indigo-400 {
+  color: #4338ca !important;
+}
+
+[data-theme="daylight"] .text-emerald-200,
+[data-theme="daylight"] .text-emerald-300,
+[data-theme="daylight"] .text-emerald-400 {
+  color: #047857 !important;
+}
+
+[data-theme="daylight"] .text-amber-300,
+[data-theme="daylight"] .text-amber-400 {
+  color: #b45309 !important;
+}
+
+[data-theme="daylight"] .border-white\/5,
+[data-theme="daylight"] .border-white\/10,
+[data-theme="daylight"] .border-white\/15,
+[data-theme="daylight"] .border-white\/\[0\.06\],
+[data-theme="daylight"] .border-white\/\[0\.08\],
+[data-theme="daylight"] .border-slate-800,
+[data-theme="daylight"] .border-slate-700,
+[data-theme="daylight"] .border-slate-700\/60,
+[data-theme="daylight"] .border-slate-700\/80 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme="daylight"] .bg-white\/\[0\.03\],
+[data-theme="daylight"] .bg-white\/\[0\.04\],
+[data-theme="daylight"] .bg-white\/\[0\.05\],
+[data-theme="daylight"] .bg-white\/\[0\.06\],
+[data-theme="daylight"] .bg-slate-800,
+[data-theme="daylight"] .hover\:bg-slate-800:hover {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+
+[data-theme="daylight"] .shadow-2xl,
+[data-theme="daylight"] .shadow-xl {
+  box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.1), 0 4px 12px -4px rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Keep white text inside primary solid gradient buttons and user chat bubbles */
+[data-theme="daylight"] .bg-gradient-to-r.text-white,
+[data-theme="daylight"] .bg-gradient-to-r .text-white,
+[data-theme="daylight"] .bg-gradient-to-r .text-sky-100\/80,
+[data-theme="daylight"] button.bg-sky-500,
+[data-theme="daylight"] button.bg-blue-600 {
+  color: #ffffff !important;
+}

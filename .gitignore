@@ -1,0 +1,84 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.production
+
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Test & Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+scratch_browser_test.js
+
+# IDEs & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local revisions and temporary files created by the database updater.
+data/institutional/.*
+data/student_database
+:memory:.ses
+*.db-shm
+*.db-wal
+
+# Local password hashes for linked student accounts.
+data/student_credentials.db*
+
+# Private materialized context generated from the final handover.
+data/context/
+
+# Generated portable profile snapshot.
+/Profile Database/profile.db*
+
+# Optional downloaded card database used before the final handover.
+/Profile Database - Drive/profile.db
+/Profile Database - Drive/profile.db-*
+
+/models/answer.gguf
+/models/fastembed/

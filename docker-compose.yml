@@ -1,0 +1,32 @@
+services:
+  backend:
+    image: ps7-backend:local
+    build: .
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - ps7-data:/app/data
+      - ./data/institutional:/app/institutional:ro
+    environment:
+      PS7_DATABASE_BUNDLE: /app/institutional
+      PS7_OPERATOR_PASSWORD: ${PS7_OPERATOR_PASSWORD:-}
+    mem_limit: 5g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/api/v1/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  frontend:
+    image: ps7-frontend:local
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      PS7_BACKEND_URL: http://backend:9000
+    mem_limit: 2g
+
+volumes:
+  ps7-data:

@@ -1,0 +1,15 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+scikit-learn==1.5.2
+pydantic==2.9.2
+python-dotenv>=1.0.0
+requests>=2.31.0
+faiss-cpu>=1.7.4
+fastembed==0.8.1
+spacy>=3.8.0,<4
+pypdf>=5.0.0
+python-multipart>=0.0.9
+sympy==1.14.0
+networkx==3.6.1
+llama-cpp-python==0.3.36
+httpx==0.28.1

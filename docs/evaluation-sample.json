@@ -1,0 +1,163 @@
+{
+  "benchmark": "Repository sample regression benchmark",
+  "passed": 14,
+  "total": 14,
+  "mean_returned_citation_precision": 0.95,
+  "median_latency_ms": 20.3,
+  "results": [
+    {
+      "id": "library-hours",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 313.14,
+      "route": "vector_rag",
+      "source_ids": [
+        "faq_library_01"
+      ],
+      "response": "According to Central Library Hours & Borrowing Rules: The AMYPO Central Library is open Monday through Friday from 8:30 AM to 7:00 PM, and on Saturdays from 9:00 AM to 1:00 PM. During semester examinations, the library provides extended study hours until 10:00 PM. Undergraduate students can borrow up to 3 books for a duration of 14 days, with one renewal permitted. Overdue books incur a late fine of Rs. 5 per day."
+    },
+    {
+      "id": "scholarships",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 33.16,
+      "route": "vector_rag",
+      "source_ids": [
+        "faq_scholarship_01"
+      ],
+      "response": "According to Scholarships & Financial Assistance: AMYPO offers Merit Scholarships offering a 50% tuition fee waiver to undergraduate students who achieve a CGPA of 9.0 and above with no arrears. Sports Scholarships ranging from 25% to 75% fee waivers are awarded to athletes representing the college at university, state, or national levels. Economically backward students can apply for Dean's Financial Aid through the Student Welfare Office."
+    },
+    {
+      "id": "attendance-policy",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 49.68,
+      "route": "vector_rag",
+      "source_ids": [
+        "policy_attendance_01"
+      ],
+      "response": "According to Attendance Policy: AMYPO requires students to maintain a minimum of 75% attendance in each registered theory and laboratory course to be eligible to appear for the semester end examinations. Students falling below 75% will be debarred from writing exams unless an approved medical condonation certificate is submitted within 7 days."
+    },
+    {
+      "id": "personal-attendance",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 18.69,
+      "route": "personal_sql",
+      "source_ids": [
+        "student:U101:attendance_percentage"
+      ],
+      "response": "Your current overall attendance is 84.5% in Semester 5 (Computer Science & Engineering, Section A).\n\n**Subject-wise Records:**\n• CS501 (Database Management Systems): 86.4% (39/45 attended) — Eligible\n• CS502 (Operating Systems & Systems Programming): 81.6% (37/45 attended) — Eligible\n• CS503 (Design and Analysis of Algorithms): 78.7% (31/40 attended) — Eligible\n• CS504 (Computer Networks & Security): 76.8% (31/40 attended) — Eligible\n• CS508 (DBMS & Networks Laboratory): 92.2% (23/25 attended) — Eligible\n• HS101 (Tamil Heritage & Scientific Tamil): 88.3% (26/30 attended) — Eligible"
+    },
+    {
+      "id": "student-cgpa",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 19.56,
+      "route": "personal_sql",
+      "source_ids": [
+        "student:U101:gpa"
+      ],
+      "response": "Your current cumulative GPA is 8.40 (Computer Science & Engineering)."
+    },
+    {
+      "id": "registered-courses",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 19.36,
+      "route": "personal_sql",
+      "source_ids": [
+        "student:U101:courses"
+      ],
+      "response": "You are registered for 5 courses in Semester 5 (Computer Science & Engineering):\n• CS501: Database Management Systems (4 credits) — Instructor: Dr. Rajesh Kumar\n• CS502: Operating Systems & Systems Programming (4 credits) — Instructor: Prof. Anitha Raman\n• CS503: Design and Analysis of Algorithms (4 credits) — Instructor: Dr. Harish Natarajan\n• CS504: Computer Networks & Security (3 credits) — Instructor: Prof. Pooja Nair\n• CS508: DBMS & Networks Laboratory (2 credits) — Instructor: Prof. Anitha Raman"
+    },
+    {
+      "id": "staff-office",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 11.87,
+      "route": "personal_sql",
+      "source_ids": [
+        "staff:T101:office"
+      ],
+      "response": "Your faculty office is located at Tech Block-1, Room 301 (Computer Science & Engineering)."
+    },
+    {
+      "id": "exam-attendance",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 20.49,
+      "route": "hybrid",
+      "source_ids": [
+        "student:U101:attendance_percentage",
+        "policy_attendance_01"
+      ],
+      "response": "Your current overall attendance is 84.5% in Semester 5 (Computer Science & Engineering, Section A).\n\n**Subject-wise Records:**\n• CS501 (Database Management Systems): 86.4% (39/45 attended) — Eligible\n• CS502 (Operating Systems & Systems Programming): 81.6% (37/45 attended) — Eligible\n• CS503 (Design and Analysis of Algorithms): 78.7% (31/40 attended) — Eligible\n• CS504 (Computer Networks & Security): 76.8% (31/40 attended) — Eligible\n• CS508 (DBMS & Networks Laboratory): 92.2% (23/25 attended) — Eligible\n• HS101 (Tamil Heritage & Scientific Tamil): 88.3% (26/30 attended) — Eligible\n\n**Recorded course attendance against the policy**\n- CS501: 39/45 sessions, meets the 75% minimum.\n- CS502: 37/45 sessions, meets the 75% minimum.\n- CS503: 31/40 sessions, meets the 75% minimum.\n- CS504: 31/40 sessions, meets the 75% minimum.\n- CS508: 23/25 sessions, meets the 75% minimum.\n- HS101: 26/30 sessions, meets the 75% minimum.\n\n**Attendance policy**\nAMYPO requires students to maintain a minimum of 75% attendance in each registered theory and laboratory course to be eligible to appear for the semester end examinations. Students falling below 75% will be debarred from writing exams unless an approved medical condonation certificate is submitted within 7 days."
+    },
+    {
+      "id": "department-count",
+      "passed": true,
+      "citation_precision": 1.0,
+      "latency_ms": 18.23,
+      "route": "database_sql",
+      "source_ids": [
+        "sqlite:students:c6d55061b361a488",
+        "sqlite:students:54ccea85ca7d58a0",
+        "sqlite:students:9c900598e904c8cd",
+        "sqlite:students:eac25c3cfb039d33",
+        "sqlite:students:cf839cb9fb1ba12c"
+      ],
+      "response": "Found **5** records:\n\n| Department | Total Count |\n| --- | --- |\n| Computer Science & Engineering | 8 |\n| Mechanical Engineering | 4 |\n| Information Technology | 4 |\n| Electronics & Communication Engineering | 4 |\n| Artificial Intelligence & Data Science | 4 |"
+    },
+    {
+      "id": "candidate-matching",
+      "passed": true,
+      "citation_precision": 0.5,
+      "latency_ms": 19.0,
+      "route": "personal_sql",
+      "source_ids": [
+        "placement:opening:OPN-GOOG-01",
+        "student:U112:placement_profile",
+        "student:U108:placement_profile",
+        "student:U103:placement_profile"
+      ],
+      "response": "### 🎯 Skill-Matched Candidates for Google — Backend Software Engineer (SDE-1)\n**Package:** 24 LPA | **Location:** Bangalore / Hyderabad | **Vacancies:** 6 | **Deadline:** 2026-11-20\n**Required Tech Stack:** Python, Go, Distributed Systems, Data Structures & Algorithms, SQL, System Design\n**Eligibility Cutoff:** Min CGPA 8.5 | Min Attendance 75.0%\n\n> **Anti-Random Selection Rationale:** In random allocations, students often fail technical screening because of skill mismatches. The following candidates have verified skills and academic records that align with this specific opening:\n\n**1. Karthik Raja** (`U103` | CSE, Sem 5) — **92.0% Match** [Excellent Fit (Top Tier)]\n   • **Academic Standing:** CGPA 9.25 | Attendance 92.0%\n   • **Matched Skills:** Python, Go, Distributed Systems, Data Structures & Algorithms, SQL, System Design, Kubernetes, gRPC, C++\n   • **Key Projects:** Raft Consensus Distributed Key-Value Store, Multi-Threaded HTTP/2 Proxy in C++\n   • **Selection Fit:** Strong candidate for direct shortlisting. Possesses 6/6 core required skills (Python, Go, Distributed Systems) with high GPA (9.25) and reliable attendance (92.0%). The ranking reflects skill and academic fit for the recorded criteria.\n\n**2. Mohammed Farhan** (`U108` | CSE, Sem 7) — **50.8% Match** [Not Recommended]\n   • **Academic Standing:** CGPA 8.70 | Attendance 85.0%\n   • **Matched Skills:** Python, Go, Kubernetes\n   • **Skill Gaps to Brush Up:** Distributed Systems, Data Structures & Algorithms, SQL, System Design\n   • **Key Projects:** Multi-Region Kubernetes Infrastructure with GitOps, Zero-Downtime Blue-Green Deployment Engine\n   • **Selection Fit:** Significant skill mismatch. Candidate profile aligns with different domains. Assigning randomly here risks immediate technical round elimination and wasted interview slots.\n\n**3. Aditya Varma** (`U112` | AI & DS, Sem 5) — **48.7% Match** [Not Recommended]\n   • **Academic Standing:** CGPA 8.95 | Attendance 88.0%\n   • **Matched Skills:** Python, SQL\n   • **Skill Gaps to Brush Up:** Go, Distributed Systems, Data Structures & Algorithms, System Design\n   • **Key Projects:** End-to-End Enterprise Neuro-Symbolic RAG QA System, Multimodal Medical Chest X-Ray Diagnostics Classifier\n   • **Selection Fit:** Significant skill mismatch. Candidate profile aligns with different domains. Assigning randomly here risks immediate technical round elimination and wasted interview slots.\n"
+    },
+    {
+      "id": "unknown-scholarship",
+      "passed": true,
+      "citation_precision": null,
+      "latency_ms": 24.66,
+      "route": "vector_rag",
+      "source_ids": [],
+      "response": "I don't have enough grounded information to answer this question from the institutional records."
+    },
+    {
+      "id": "unsupported-library-day",
+      "passed": true,
+      "citation_precision": null,
+      "latency_ms": 26.04,
+      "route": "vector_rag",
+      "source_ids": [],
+      "response": "I don't have enough grounded information to answer this question from the institutional records."
+    },
+    {
+      "id": "missing-outside-topic",
+      "passed": true,
+      "citation_precision": null,
+      "latency_ms": 20.1,
+      "route": "vector_rag",
+      "source_ids": [],
+      "response": "I don't have enough grounded information to answer this question from the institutional records."
+    },
+    {
+      "id": "unknown-employer",
+      "passed": true,
+      "citation_precision": null,
+      "latency_ms": 22.64,
+      "route": "vector_rag",
+      "source_ids": [],
+      "response": "I don't have enough grounded information to answer this question from the institutional records."
+    }
+  ]
+}

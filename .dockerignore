@@ -1,0 +1,12 @@
+.git
+.env*
+venv
+.venv
+frontend
+data
+docs
+models
+**/__pycache__
+*.pyc
+*.db
+*.ses
